@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style></style>
+  </head>
+  <body
+    class="bg-violet-200 relative flex gap-10 flex-col justify-center items-center p-10"
+  >
+    <img
+      class="w-full h-auto top-0 fixed"
+      src="da16f4b09c022847fa809da59aaad99a.jpg"
+    />
+
+    <div class="search absolute z-2 top-10 flex gap-5">
+      <input
+        class="bg-white w-150 p-5 h-15 rounded-[10px]"
+        type="text "
+        placeholder="Write the holiday .."
+      />
+      <button
+        class="bg-blue-600 text-white w-30 h-15 rounded-[10px] hover:bg-blue-800"
+      >
+        Search
+      </button>
+    </div>
+    <div class="cont flex flex-col gap-10 absolute top-40"></div>
+    <script>
+      const URL = "./holidays.json";
+      const input = document.querySelector("input");
+      const cont = document.querySelector(".cont");
+      const button = document.querySelector("button");
+      async function add() {
+        const promise = await fetch(URL);
+        const data = await promise.json();
+        console.log(data);
+
+        const holidays = data.response.holidays;
+        const value = input.value.trim().toLowerCase();
+
+        cont.innerHTML = ``;
+
+        for (let i = 0; i < holidays.length; i++) {
+          const title = holidays[i].name.trim().toLowerCase();
+          const matched = title.includes(value);
+
+          if (matched) {
+            const box = document.createElement("div");
+
+            box.innerHTML = `
+        <div class="box w-[600px] h-auto p-8 bg-white opacity-70 rounded-[10px]">
+          <h1 class="font-bold text-[30px]">${holidays[i].name}</h1>
+          <p class="text-[20px]">${holidays[i].description}</p>
+        </div>
+      `;
+
+            cont.appendChild(box);
+          }
+        }
+      }
+      button.addEventListener("click", add);
+    </script>
+  </body>
+</html>
